@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Adem Abdifitah — Full-Stack Developer</title>
+  <meta name="description" content="Meet Adem Abdifitah, a full-stack developer building web apps and digital systems. Explore his portfolio and connect.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adem Abdifitah — Full-Stack Developer">
+  <meta property="og:description" content="Building web apps and digital systems. Explore Adem's work and connect.">
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/me.png">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adem Abdifitah — Full-Stack Developer">
+  <meta name="twitter:description" content="Building web apps and digital systems. Explore Adem's work and connect.">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/me.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2379f2d0'/%3E%3Cstop offset='1' stop-color='%23a48cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='%230e1321'/%3E%3Cpath d='M18 43 31 17h3l13 26h-8l-2-5H27l-2 5zm12-11h5l-2.5-6z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050506;
+      --ink: #e4e1e8;
+      --muted: #b9b6c0;
+      --subtle: #9895a0;
+      --glass: rgba(255,255,255,.045);
+      --glass-strong: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.12);
+      --line-hover: rgba(255,255,255,.32);
+      --shadow: 0 18px 50px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.09);
+      --page-width: 456px;
+      font-family: 'DM Sans', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      position: relative; isolation: isolate; min-height: 100vh; margin: 0; overflow-x: hidden;
+      color: var(--ink); background: #000;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: #000; }
+    .page { width: min(calc(100% - 34px), var(--page-width)); margin: 0 auto; padding: 27px 0 30px; }
+    .profile { text-align: center; margin-bottom: 25px; }
+    .avatar-wrap { position: relative; width: min(190px, 55vw); aspect-ratio: 864 / 1121; margin: 0 auto 20px; overflow: hidden; border-radius: 18px; }
+    .avatar { position: relative; width: 100%; height: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: inherit; background: #111; }
+    .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .avatar-fallback { display: none; width: 100%; height: 100%; place-items: center; color: var(--ink); font: 700 30px 'Space Grotesk', sans-serif; letter-spacing: -.08em; background: #111; }
+    .profile h1 { margin: 0; font: 700 clamp(29px, 8vw, 36px)/1.12 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; letter-spacing: -.055em; }
+    .name-gradient { color: var(--ink); }
+    .tagline { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .bio { max-width: 350px; margin: 11px auto 0; color: var(--subtle); font-size: 13px; line-height: 1.6; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.035); color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .015em; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #aaa; }
+    .links { display: grid; gap: 17px; }
+    .social-dock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: 13px 10px; width: 100%; }
+    .social-tile { --brand: 120,120,140; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-width: 0; padding: 0; border: 0; color: #c8c5ce; background: transparent; text-decoration: none; cursor: pointer; font: inherit; animation: enter .5s both cubic-bezier(.2,.75,.25,1); animation-delay: calc(var(--i, 0) * 45ms + 120ms); }
+    .social-icon { position: relative; display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 17px; color: #fff; background: linear-gradient(145deg, rgba(var(--brand),1), rgba(var(--brand),.66)); box-shadow: 0 10px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.22); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, filter .25s; }
+    .social-icon::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.24), transparent 48%); opacity: .65; pointer-events: none; }
+    .social-tile:hover .social-icon { z-index: 1; transform: translateY(-4px) scale(1.07); filter: saturate(1.15); box-shadow: 0 16px 28px rgba(0,0,0,.28), 0 0 18px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.3); }
+    .social-tile:active .social-icon { transform: translateY(-1px) scale(.96); }
+    .social-tile:focus-visible { outline: 3px solid rgba(255,255,255,.85); outline-offset: 3px; border-radius: 8px; }
+    .social-icon svg { position: relative; z-index: 1; display: block; width: 26px; height: 26px; color: #fff; }
+    .social-tile[data-network="tiktok"] .social-icon svg { filter: drop-shadow(2px 0 #25f4ee) drop-shadow(-2px 0 #fe2c55); }
+    .social-name { color: #c8c5ce; font-size: 10px; font-weight: 500; line-height: 1.25; text-align: center; white-space: nowrap; transition: color .2s; }
+    .social-tile:hover .social-name { color: #e4e1e8; }
+    .social-tile[disabled] { cursor: not-allowed; opacity: .52; }
+    .social-tile[disabled]:hover .social-icon { transform: none; box-shadow: 0 10px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.22); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .link-card { --brand: 169,160,255; position: relative; display: flex; align-items: center; min-height: 76px; gap: 14px; overflow: hidden; padding: 13px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); text-decoration: none; transition: transform .23s cubic-bezier(.2,.8,.2,1), border-color .2s, background .2s, box-shadow .2s; animation: enter .58s both cubic-bezier(.2,.75,.25,1); animation-delay: calc(var(--i, 0) * 65ms + 80ms); }
+    .link-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, transparent 24%, rgba(255,255,255,.075) 45%, transparent 64%); transform: translateX(-125%); transition: transform .65s cubic-bezier(.2,.75,.25,1); }
+    .link-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(280px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(var(--brand), .14), transparent 70%); transition: opacity .2s; }
+    .link-card:hover { z-index: 1; transform: translateY(-3px); border-color: rgba(255,255,255,.32); background: var(--glass-strong); box-shadow: 0 16px 36px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.12); }
+    .link-card:hover::before { transform: translateX(125%); }
+    .link-card:hover::after { opacity: 1; }
+    .link-card:active { transform: translateY(0) scale(.985); }
+    .link-card:focus-visible, .action:focus-visible { outline: 3px solid rgba(255,255,255,.85); outline-offset: 4px; }
+    .link-card.featured { min-height: 91px; padding: 16px 18px; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.04); }
+    .link-card.featured .icon-box { width: 48px; height: 48px; }
+    .icon-box { position: relative; z-index: 1; display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(var(--brand), .22); border-radius: 14px; color: rgb(var(--brand)); background: rgba(var(--brand), .09); transition: transform .22s, background .22s; }
+    .link-card:hover .icon-box { transform: scale(1.08) rotate(-3deg); background: rgba(var(--brand), .14); }
+    .icon-box svg { display: block; width: 22px; height: 22px; }
+    .link-copy { position: relative; z-index: 1; min-width: 0; flex: 1; }
+    .link-title-row { display: flex; align-items: center; gap: 9px; }
+    .link-title { font: 600 15px/1.3 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; letter-spacing: -.015em; }
+    .featured .link-title { font-size: 16px; }
+    .featured-badge { padding: 3px 7px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.045); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .link-subtitle { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .arrow { position: relative; z-index: 1; flex: 0 0 auto; width: 18px; height: 18px; color: var(--subtle); transition: color .2s, transform .2s; }
+    .link-card:hover .arrow { color: var(--ink); transform: translate(2px,-2px); }
+    .link-card[aria-disabled="true"] { cursor: default; opacity: .64; }
+    .link-card[aria-disabled="true"]:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow); }
+    .link-card[aria-disabled="true"] .arrow { display: none; }
+    .link-card[aria-disabled="true"] .link-subtitle { font-style: italic; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 16px; }
+    .action { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.035); color: var(--muted); cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .2s; }
+    .action:hover { border-color: var(--line-hover); background: var(--glass-strong); color: var(--ink); }
+    .action:active { transform: scale(.975); }
+    .action svg { width: 17px; height: 17px; }
+    .action span { font-size: 12px; font-weight: 600; }
+    .footer { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 23px; color: var(--subtle); font-size: 11px; }
+    .footer-mark { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.42); }
+    .toast { position: fixed; z-index: 5; left: 50%; bottom: 24px; max-width: calc(100vw - 32px); padding: 11px 16px; border: 1px solid var(--line-hover); border-radius: 999px; color: var(--ink); background: var(--glass-strong); box-shadow: 0 10px 30px rgba(0,0,0,.22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 12px; opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: opacity .22s, transform .22s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @keyframes enter { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @media (min-width: 700px) { .page { padding-top: 34px; } .profile { margin-bottom: 29px; } }
+    @media (max-width: 380px) { .page { width: min(calc(100% - 26px), var(--page-width)); } .link-card { gap: 11px; padding-inline: 12px; } .actions { gap: 8px; } .action { gap: 6px; } .action span { font-size: 11px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="page">
+    <header class="profile">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <img id="profileImage" src="assets/me.png" alt="Portrait of Adem Abdifitah" width="864" height="1121">
+          <span class="avatar-fallback" id="avatarFallback" aria-hidden="true">AA</span>
+        </div>
+      </div>
+      <h1><span class="name-gradient">Adem Abdifitah</span></h1>
+      <p class="tagline">Full-Stack Developer <span aria-hidden="true">·</span> Building web apps | Mobile apps &amp; digital systems</p>
+      
+      <div class="status"><span class="status-dot" aria-hidden="true"></span>Open to work &amp; freelance projects</div>
+    </header>
+
+    <nav class="links" id="links" aria-label="Adem's links"></nav>
+
+    <div class="actions">
+      <button class="action" id="saveContact" type="button" aria-label="Download Adem's contact card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="9" r="2.4"/><path d="M8 17c.8-1.8 2.1-2.7 4-2.7s3.2.9 4 2.7"/></svg>
+        <span>Save my contact</span>
+      </button>
+      <button class="action" id="sharePage" type="button" aria-label="Share this page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.1"/></svg>
+        <span>Share this page</span>
+      </button>
+    </div>
+
+    <footer class="footer"><span>© 2026 Adem Abdifitah</span><span class="footer-mark" aria-hidden="true"></span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Edit this list to add, remove, or update a link. Replace bracketed URL placeholders before publishing.
+    const links = [
+      { name: 'Portfolio', subtitle: 'Selected work & projects', url: 'https://engineer.halimalefarm.com', icon: 'portfolio', brand: '170,170,170', featured: true },
+      { name: 'WhatsApp', subtitle: 'Let’s talk directly', url: 'https://wa.me/252637803339', icon: 'whatsapp', brand: '37,211,102' },
+      { name: 'LinkedIn', subtitle: 'Professional profile', url: 'https://www.linkedin.com/in/adem-abdifitah-034aaa32b', icon: 'linkedin', brand: '10,132,205' },
+      { name: 'GitHub', subtitle: 'Code, experiments & open source', url: 'https://github.com/adem-abdi', icon: 'github', brand: '205,199,255' },
+      { name: 'TikTok', subtitle: 'Short videos & ideas', url: 'https://www.tiktok.com/@ayupp__adem', icon: 'tiktok', brand: '72,226,227' },
+      { name: 'Instagram', subtitle: 'Photos & updates', url: 'https://www.instagram.com/i_am.rj7/', icon: 'instagram', brand: '238,113,157' },
+      { name: 'Facebook', subtitle: 'Connect on Facebook', url: 'https://www.facebook.com/ademupdifitah.rj', icon: 'facebook', brand: '77,139,255' },
+      { name: 'Substack', subtitle: 'Notes & writing', url: 'https://substack.com/@ayupp', icon: 'substack', brand: '255,143,91', },
+      { name: 'YouTube', subtitle: 'Videos & tutorials', url: '[YOUTUBE_URL]', icon: 'youtube', brand: '244,42,55' },
+      { name: 'Discord', subtitle: 'Join the community', url: '[DISCORD_URL]', icon: 'discord', brand: '104,119,242' }
+    ];
+
+    const icons = {
+      portfolio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01M8 13h3m-3 3h8"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.4 23.2l5.7-1.5a11.8 11.8 0 0 0 14.4-18.2ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.4.9.9-3.3-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 .1-.2.1-.3.1-.6-.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5H8c-.2 0-.6.1-.9.4-.3.3-1.1 1-1.1 2.4s1.1 2.8 1.3 3c.2.2 2.1 3.2 5 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>',
+      linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.98H4.96V9.42h2.97v9.56ZM6.45 8.11a1.72 1.72 0 1 1 .02-3.44 1.72 1.72 0 0 1-.02 3.44Zm12.53 10.87h-2.97v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.7V9.42h2.85v1.31h.04c.4-.75 1.37-1.55 2.82-1.55 3.02 0 3.58 1.99 3.58 4.57v5.23Z"/></svg>',
+      github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.04-1.14 3.04-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.22-5.08 5.49.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>',
+      tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 7.1a6.7 6.7 0 0 1-4.1-1.4v8.1a6 6 0 1 1-5.2-5.9v3.2a2.9 2.9 0 1 0 2 2.7V2.5h3.2c.2 2.1 1.9 3.8 4.1 4v.6Z"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-width="2.6"/></svg>',
+      facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V13h2.8v8h3.4Z"/></svg>',
+      substack: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v2H3zm0 4h18v2H3zm0 4h18v10l-9-5.1L3 21z"/></svg>',
+      youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.5 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
+      discord: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.2.7 13.2 1.1 17.1a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a12.8 12.8 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12ZM8.8 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>'
+    };
+
+    const arrowIcon = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    const linksRoot = document.getElementById('links');
+    const isConfigured = (url) => url && !/^\[.*\]$/.test(url) && /^https:\/\//i.test(url);
+    const dock = document.createElement('div');
+    dock.className = 'social-dock';
+    dock.setAttribute('role', 'list');
+    dock.setAttribute('aria-label', 'Social media icons');
+
+    links.forEach((item, index) => {
+      const configured = isConfigured(item.url);
+      if (item.featured) {
+        const card = document.createElement('a');
+        card.className = 'link-card featured';
+        card.style.setProperty('--i', index);
+        card.style.setProperty('--brand', item.brand);
+        card.href = item.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', `${item.name}: ${item.subtitle} (opens in a new tab)`);
+        card.innerHTML = `<span class="icon-box">${icons[item.icon] || ''}</span><span class="link-copy"><span class="link-title-row"><span class="link-title">${item.name}</span><span class="featured-badge">Featured</span></span><span class="link-subtitle">${item.subtitle}</span></span>${arrowIcon}`;
+        linksRoot.appendChild(card);
+        return;
+      }
+      const tile = document.createElement(configured ? 'a' : 'button');
+      tile.className = 'social-tile';
+      tile.dataset.network = item.icon;
+      tile.style.setProperty('--brand', item.brand);
+      tile.style.setProperty('--i', index);
+      tile.setAttribute('role', 'listitem');
+      tile.setAttribute('aria-label', item.name);
+      tile.title = configured ? item.name : `${item.name}: add your URL in the links array`;
+      if (configured) {
+        tile.href = item.url;
+        tile.target = '_blank';
+        tile.rel = 'noopener noreferrer';
+      } else {
+        tile.type = 'button';
+        tile.disabled = true;
+      }
+      tile.innerHTML = `<span class="social-icon">${icons[item.icon] || ''}</span><span class="social-name">${item.name}</span>`;
+      dock.appendChild(tile);
+    });
+    linksRoot.appendChild(dock);
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    document.getElementById('saveContact').addEventListener('click', () => {
+      const vcard = [
+        'BEGIN:VCARD', 'VERSION:3.0', 'N:Abdifitah;Adem;;;', 'FN:Adem Abdifitah',
+        'TITLE:Full-Stack Developer', 'TEL;TYPE=CELL:+252637803339',
+        'URL:https://engineer.halimalefarm.com', 'NOTE:Building web apps and digital systems', 'END:VCARD', ''
+      ].join('\r\n');
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const download = document.createElement('a');
+      download.href = url;
+      download.download = 'Adem-Abdifitah.vcf';
+      document.body.appendChild(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Contact card downloaded');
+    });
+    document.getElementById('sharePage').addEventListener('click', async () => {
+      const shareData = { title: document.title, text: 'Connect with Adem Abdifitah', url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Link copied to clipboard');
+        } else {
+          const field = document.createElement('textarea');
+          field.value = window.location.href;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed'; field.style.opacity = '0';
+          document.body.appendChild(field); field.select();
+          const copied = document.execCommand('copy'); field.remove();
+          showToast(copied ? 'Link copied to clipboard' : 'Copy this page URL from your address bar');
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') showToast('Unable to share right now');
+      }
+    });
+
+    const profileImage = document.getElementById('profileImage');
+    profileImage.addEventListener('error', () => {
+      profileImage.style.display = 'none';
+      document.getElementById('avatarFallback').style.display = 'grid';
+    });
+  </script>
+</body>
+</html>
